@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	:root {
+		--gf-bg: #07090d;
+		--gf-surface: #12161d;
+		--gf-surface-soft: #171c25;
+		--gf-border: #252d3c;
+		--gf-text: #e7ebf2;
+		--gf-muted: #99a2b5;
+		--gf-brand: #3ea8ff;
+		--gf-brand-soft: #12324b;
+	}
+
+	body {
+		font-family: 'Manrope', sans-serif;
+		background:
+			radial-gradient(circle at 6% 0%, rgba(62, 168, 255, 0.14), transparent 22%),
+			radial-gradient(circle at 94% 0%, rgba(91, 255, 188, 0.07), transparent 20%),
+			linear-gradient(180deg, #0a1220 0px, var(--gf-bg) 260px);
+		color: var(--gf-text);
+	}
+}
+
+@layer components {
+	.gf-panel {
+		@apply rounded-2xl border border-slate-700/70 bg-slate-900/90 shadow-[0_10px_40px_rgba(0,0,0,.25)];
+	}
+
+	.gf-title {
+		@apply text-lg font-bold text-slate-100;
+	}
+
+	.gf-subtitle {
+		@apply text-sm text-slate-400;
+	}
+}

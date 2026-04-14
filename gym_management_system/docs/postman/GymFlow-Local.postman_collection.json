@@ -1,0 +1,164 @@
+{
+  "info": {
+    "name": "GymFlow Local API",
+    "description": "Local development collection for GymFlow Laravel API (Sanctum bearer token flow).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Accept", "value": "application/json"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Next Dev\",\n  \"email\": \"next.dev+1@example.com\",\n  \"phone\": \"9801234567\",\n  \"password\": \"Password123!\",\n  \"password_confirmation\": \"Password123!\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Accept", "value": "application/json"},
+              {"key": "Content-Type", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{memberEmail}}\",\n  \"password\": \"{{memberPassword}}\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          },
+          "response": [
+            {
+              "name": "Login Success (real sample)",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"message\": \"Logged in successfully.\",\n  \"token\": \"7|G9pagmn5rt5p7Ihy9KL14xvbjbu4SHP2uffIWtTs3aa7d8a0\",\n  \"data\": {\n    \"id\": 2,\n    \"name\": \"GymFlow Member\",\n    \"email\": \"member@gymflow.com\",\n    \"phone\": \"9810000000\",\n    \"avatar_url\": null,\n    \"role\": \"Member\",\n    \"membership\": {\n      \"id\": 1,\n      \"user_id\": 2,\n      \"plan\": \"Premium\",\n      \"status\": \"Active\"\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "header": [
+              {"key": "Accept", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{memberToken}}"}
+            ],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Accept", "value": "application/json"},
+              {"key": "Authorization", "value": "Bearer {{memberToken}}"}
+            ],
+            "url": "{{baseUrl}}/auth/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public",
+      "item": [
+        {"name": "Programs", "request": {"method": "GET", "header": [{"key": "Accept", "value": "application/json"}], "url": "{{baseUrl}}/programs"}},
+        {"name": "Pricing Plans", "request": {"method": "GET", "header": [{"key": "Accept", "value": "application/json"}], "url": "{{baseUrl}}/pricing/plans"}},
+        {"name": "FAQs", "request": {"method": "GET", "header": [{"key": "Accept", "value": "application/json"}], "url": "{{baseUrl}}/faqs"}},
+        {"name": "Testimonials", "request": {"method": "GET", "header": [{"key": "Accept", "value": "application/json"}], "url": "{{baseUrl}}/testimonials"}},
+        {"name": "Stats", "request": {"method": "GET", "header": [{"key": "Accept", "value": "application/json"}], "url": "{{baseUrl}}/stats"}}
+      ]
+    },
+    {
+      "name": "Member",
+      "item": [
+        {"name": "Dashboard", "request": {"method": "GET", "header": [{"key": "Accept", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{memberToken}}"}], "url": "{{baseUrl}}/member/dashboard"}, "response": [{"name":"Member Dashboard (real sample)","status":"OK","code":200,"_postman_previewlanguage":"json","body":"{\n  \"data\": {\n    \"member_name\": \"GymFlow Member Updated\",\n    \"plan\": \"Premium\",\n    \"status\": \"Active\",\n    \"expiry\": \"2026-04-01T00:00:00.000000Z\",\n    \"days_left\": 3.7118762355439814,\n    \"upcoming_classes_count\": 1\n  }\n}"}]},
+        {"name": "Membership Show", "request": {"method": "GET", "header": [{"key": "Accept", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{memberToken}}"}], "url": "{{baseUrl}}/member/membership"}},
+        {"name": "Membership Upsert", "request": {"method": "PUT", "header": [{"key": "Accept", "value": "application/json"},{"key": "Content-Type", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{memberToken}}"}], "body": {"mode": "raw", "raw": "{\n  \"plan\": \"Premium\",\n  \"status\": \"Active\",\n  \"started_at\": \"2026-03-01\",\n  \"expires_at\": \"2026-04-01\",\n  \"auto_renew\": true\n}"}, "url": "{{baseUrl}}/member/membership"}},
+        {"name": "Class Sessions", "request": {"method": "GET", "header": [{"key": "Accept", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{memberToken}}"}], "url": "{{baseUrl}}/member/classes/sessions"}},
+        {"name": "Class Bookings List", "request": {"method": "GET", "header": [{"key": "Accept", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{memberToken}}"}], "url": "{{baseUrl}}/member/classes/bookings"}},
+        {"name": "Class Booking Create", "request": {"method": "POST", "header": [{"key": "Accept", "value": "application/json"},{"key": "Content-Type", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{memberToken}}"}], "body": {"mode": "raw", "raw": "{\n  \"class_session_id\": 1\n}"}, "url": "{{baseUrl}}/member/classes/bookings"}},
+        {"name": "Class Booking Delete", "request": {"method": "DELETE", "header": [{"key": "Accept", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{memberToken}}"}], "url": "{{baseUrl}}/member/classes/bookings/{{bookingId}}"}},
+        {"name": "Payments List", "request": {"method": "GET", "header": [{"key": "Accept", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{memberToken}}"}], "url": "{{baseUrl}}/member/payments?limit=10"}},
+        {"name": "Payments Checkout", "request": {"method": "POST", "header": [{"key": "Accept", "value": "application/json"},{"key": "Content-Type", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{memberToken}}"}], "body": {"mode": "raw", "raw": "{\n  \"amount\": 49.99,\n  \"currency\": \"USD\",\n  \"due_date\": \"2026-04-05\",\n  \"description\": \"Frontend checkout test\"\n}"}, "url": "{{baseUrl}}/member/payments/checkout"}},
+        {"name": "Payments Invoices", "request": {"method": "GET", "header": [{"key": "Accept", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{memberToken}}"}], "url": "{{baseUrl}}/member/payments/invoices"}},
+        {"name": "Payment Show", "request": {"method": "GET", "header": [{"key": "Accept", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{memberToken}}"}], "url": "{{baseUrl}}/member/payments/{{paymentId}}"}},
+        {"name": "Profile Show", "request": {"method": "GET", "header": [{"key": "Accept", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{memberToken}}"}], "url": "{{baseUrl}}/member/profile"}},
+        {"name": "Profile Patch", "request": {"method": "PATCH", "header": [{"key": "Accept", "value": "application/json"},{"key": "Content-Type", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{memberToken}}"}], "body": {"mode": "raw", "raw": "{\n  \"name\": \"GymFlow Member Updated\",\n  \"phone\": \"9811111111\"\n}"}, "url": "{{baseUrl}}/member/profile"}},
+        {"name": "Settings Patch", "request": {"method": "PATCH", "header": [{"key": "Accept", "value": "application/json"},{"key": "Content-Type", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{memberToken}}"}], "body": {"mode": "raw", "raw": "{\n  \"settings\": {\n    \"theme\": \"dark\",\n    \"notifications\": false\n  }\n}"}, "url": "{{baseUrl}}/member/settings"}},
+        {"name": "Member Programs", "request": {"method": "GET", "header": [{"key": "Accept", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{memberToken}}"}], "url": "{{baseUrl}}/member/programs"}},
+        {"name": "Help Topics", "request": {"method": "GET", "header": [{"key": "Accept", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{memberToken}}"}], "url": "{{baseUrl}}/member/help/topics"}},
+        {"name": "Help Tickets List", "request": {"method": "GET", "header": [{"key": "Accept", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{memberToken}}"}], "url": "{{baseUrl}}/member/help/tickets"}},
+        {"name": "Help Ticket Create", "request": {"method": "POST", "header": [{"key": "Accept", "value": "application/json"},{"key": "Content-Type", "value": "application/json"},{"key": "Authorization", "value": "Bearer {{memberToken}}"}], "body": {"mode": "raw", "raw": "{\n  \"help_topic_id\": 1,\n  \"subject\": \"Need billing help\",\n  \"message\": \"Created from API integration test\"\n}"}, "url": "{{baseUrl}}/member/help/tickets"}}
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {"name": "Members List", "request": {"method": "GET", "header": [{"key":"Accept","value":"application/json"},{"key":"Authorization","value":"Bearer {{adminToken}}"}], "url": "{{baseUrl}}/admin/members"}, "response": [{"name":"Admin Members List (real sample)","status":"OK","code":200,"_postman_previewlanguage":"json","body":"{\n  \"current_page\": 1,\n  \"data\": [\n    {\n      \"id\": 29,\n      \"name\": \"API Member 1774680796\",\n      \"email\": \"api.member.1774680796@example.com\",\n      \"plan\": \"Basic\",\n      \"status\": \"Expired\"\n    }\n  ],\n  \"per_page\": 15,\n  \"total\": 29\n}"}]},
+        {"name": "Members Store", "request": {"method": "POST", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{adminToken}}"}], "body": {"mode":"raw","raw":"{\n  \"name\": \"API Member\",\n  \"email\": \"api.member.unique@example.com\",\n  \"phone\": \"9800000099\",\n  \"plan\": \"Basic\",\n  \"status\": \"Active\",\n  \"joined_at\": \"2026-03-28\"\n}"}, "url": "{{baseUrl}}/admin/members"}},
+        {"name": "Members Update", "request": {"method": "PATCH", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{adminToken}}"}], "body": {"mode":"raw","raw":"{\n  \"status\": \"Expired\"\n}"}, "url": "{{baseUrl}}/admin/members/{{adminMemberId}}"}},
+
+        {"name": "Staff Store", "request": {"method": "POST", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{adminToken}}"}], "body": {"mode":"raw","raw":"{\n  \"name\": \"API Staff\",\n  \"email\": \"api.staff.unique@example.com\",\n  \"phone\": \"9800000088\",\n  \"role\": \"Trainer\",\n  \"status\": \"Active\",\n  \"joined_at\": \"2026-03-28\"\n}"}, "url": "{{baseUrl}}/admin/staff"}},
+        {"name": "Staff Update", "request": {"method": "PATCH", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{adminToken}}"}], "body": {"mode":"raw","raw":"{\n  \"status\": \"Inactive\"\n}"}, "url": "{{baseUrl}}/admin/staff/{{adminStaffId}}"}},
+
+        {"name": "Membership Applications Store", "request": {"method": "POST", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{adminToken}}"}], "body": {"mode":"raw","raw":"{\n  \"name\": \"API Applicant\",\n  \"email\": \"api.app.unique@example.com\",\n  \"phone\": \"9800000077\",\n  \"plan\": \"Standard\",\n  \"applied_at\": \"2026-03-28\",\n  \"status\": \"Pending\",\n  \"note\": \"from integration test\"\n}"}, "url": "{{baseUrl}}/admin/membership-applications"}},
+        {"name": "Membership Applications Update", "request": {"method": "PATCH", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{adminToken}}"}], "body": {"mode":"raw","raw":"{\n  \"status\": \"Approved\"\n}"}, "url": "{{baseUrl}}/admin/membership-applications/{{adminApplicationId}}"}},
+
+        {"name": "Programs Store", "request": {"method": "POST", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{adminToken}}"}], "body": {"mode":"raw","raw":"{\n  \"name\": \"API Program\",\n  \"slug\": \"api-program-unique\",\n  \"description\": \"Program from integration test\",\n  \"trainer\": \"Trainer X\",\n  \"schedule\": \"Mon 7AM\",\n  \"duration\": \"45 mins\",\n  \"capacity\": 15,\n  \"is_active\": true\n}"}, "url": "{{baseUrl}}/admin/programs"}},
+        {"name": "Programs Update", "request": {"method": "PATCH", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{adminToken}}"}], "body": {"mode":"raw","raw":"{\n  \"capacity\": 20\n}"}, "url": "{{baseUrl}}/admin/programs/{{adminProgramId}}"}},
+
+        {"name": "Pricing Plans Store", "request": {"method": "POST", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{adminToken}}"}], "body": {"mode":"raw","raw":"{\n  \"name\": \"API Plan\",\n  \"slug\": \"api-plan-unique\",\n  \"price\": 59.99,\n  \"billing_cycle\": \"monthly\",\n  \"features\": [\"Feature A\", \"Feature B\"],\n  \"is_popular\": false,\n  \"is_active\": true\n}"}, "url": "{{baseUrl}}/admin/pricing-plans"}},
+        {"name": "Pricing Plans Update", "request": {"method": "PATCH", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{adminToken}}"}], "body": {"mode":"raw","raw":"{\n  \"price\": 69.99\n}"}, "url": "{{baseUrl}}/admin/pricing-plans/{{adminPricingPlanId}}"}},
+
+        {"name": "FAQs Store", "request": {"method": "POST", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{adminToken}}"}], "body": {"mode":"raw","raw":"{\n  \"question\": \"API FAQ?\",\n  \"answer\": \"Answer from integration test\",\n  \"sort_order\": 99,\n  \"is_active\": true\n}"}, "url": "{{baseUrl}}/admin/faqs"}},
+        {"name": "FAQs Update", "request": {"method": "PATCH", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{adminToken}}"}], "body": {"mode":"raw","raw":"{\n  \"sort_order\": 100\n}"}, "url": "{{baseUrl}}/admin/faqs/{{adminFaqId}}"}},
+
+        {"name": "Testimonials Store", "request": {"method": "POST", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{adminToken}}"}], "body": {"mode":"raw","raw":"{\n  \"name\": \"API Testimonial\",\n  \"title\": \"Member\",\n  \"quote\": \"Great gym!\",\n  \"rating\": 5,\n  \"is_active\": true\n}"}, "url": "{{baseUrl}}/admin/testimonials"}},
+        {"name": "Testimonials Update", "request": {"method": "PATCH", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{adminToken}}"}], "body": {"mode":"raw","raw":"{\n  \"rating\": 4\n}"}, "url": "{{baseUrl}}/admin/testimonials/{{adminTestimonialId}}"}},
+
+        {"name": "Class Sessions Store", "request": {"method": "POST", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{adminToken}}"}], "body": {"mode":"raw","raw":"{\n  \"program_id\": 1,\n  \"title\": \"API Session\",\n  \"trainer\": \"Trainer Y\",\n  \"starts_at\": \"2026-04-02 08:00:00\",\n  \"ends_at\": \"2026-04-02 09:00:00\",\n  \"capacity\": 18,\n  \"status\": \"scheduled\"\n}"}, "url": "{{baseUrl}}/admin/class-sessions"}},
+        {"name": "Class Sessions Update", "request": {"method": "PATCH", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{adminToken}}"}], "body": {"mode":"raw","raw":"{\n  \"status\": \"completed\"\n}"}, "url": "{{baseUrl}}/admin/class-sessions/{{adminClassSessionId}}"}},
+
+        {"name": "Payments Store", "request": {"method": "POST", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{adminToken}}"}], "body": {"mode":"raw","raw":"{\n  \"user_id\": 2,\n  \"reference\": \"API-PAY-UNIQUE\",\n  \"amount\": 99.5,\n  \"currency\": \"USD\",\n  \"status\": \"pending\",\n  \"due_date\": \"2026-04-10\",\n  \"meta\": {\n    \"description\": \"Admin created\"\n  }\n}"}, "url": "{{baseUrl}}/admin/payments"}},
+        {"name": "Payments Update", "request": {"method": "PATCH", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{adminToken}}"}], "body": {"mode":"raw","raw":"{\n  \"status\": \"paid\",\n  \"paid_at\": \"2026-03-28 12:00:00\"\n}"}, "url": "{{baseUrl}}/admin/payments/{{adminPaymentId}}"}},
+
+        {"name": "Help Topics Store", "request": {"method": "POST", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{adminToken}}"}], "body": {"mode":"raw","raw":"{\n  \"title\": \"API Topic\",\n  \"description\": \"Topic from integration test\",\n  \"is_active\": true\n}"}, "url": "{{baseUrl}}/admin/help-topics"}},
+        {"name": "Help Topics Update", "request": {"method": "PATCH", "header": [{"key":"Accept","value":"application/json"},{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{adminToken}}"}], "body": {"mode":"raw","raw":"{\n  \"is_active\": false\n}"}, "url": "{{baseUrl}}/admin/help-topics/{{adminHelpTopicId}}"}}
+      ]
+    }
+  ],
+  "variable": [
+    {"key": "baseUrl", "value": "http://127.0.0.1:8000/api"},
+    {"key": "memberEmail", "value": "member@gymflow.com"},
+    {"key": "memberPassword", "value": "member@123"},
+    {"key": "adminEmail", "value": "admin@admin.com"},
+    {"key": "adminPassword", "value": "admin@123"},
+    {"key": "memberToken", "value": ""},
+    {"key": "adminToken", "value": ""},
+    {"key": "bookingId", "value": "1"},
+    {"key": "paymentId", "value": "1"},
+    {"key": "adminMemberId", "value": "1"},
+    {"key": "adminStaffId", "value": "1"},
+    {"key": "adminApplicationId", "value": "1"},
+    {"key": "adminProgramId", "value": "1"},
+    {"key": "adminPricingPlanId", "value": "1"},
+    {"key": "adminFaqId", "value": "1"},
+    {"key": "adminTestimonialId", "value": "1"},
+    {"key": "adminClassSessionId", "value": "1"},
+    {"key": "adminPaymentId", "value": "1"},
+    {"key": "adminHelpTopicId", "value": "1"}
+  ]
+}

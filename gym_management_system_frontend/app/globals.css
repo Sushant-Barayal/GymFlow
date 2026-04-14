@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+body {
+  background-color: #0a0a0a;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: #8B0000;
+  color: white;
+}
+
+::-webkit-scrollbar { width: 4px; }
+/* ::-webkit-scrollbar-track { background: #0a0a0a; } */
+/* ::-webkit-scrollbar-thumb { background: #8B0000; } */
